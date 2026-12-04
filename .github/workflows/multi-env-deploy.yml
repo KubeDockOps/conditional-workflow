@@ -1,0 +1,35 @@
+name: Multi-Environment Deployment
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Select deployment environment'
+        required: true
+        default: 'dev'
+        type: choice
+        options:
+          - dev
+          - staging
+          - prod
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy to selected environment
+        run: |
+          ENV="${{ github.event.inputs.environment }}"
+          echo "Deploying application to environment: $ENV"
+
+          if [ "$ENV" = "dev" ]; then
+            echo "Running development deployment steps..."
+          elif [ "$ENV" = "staging" ]; then
+            echo "Running staging verification and deployment..."
+          elif [ "$ENV" = "prod" ]; then
+            echo "Running production deployment with strict checks..."
+          fi
+
