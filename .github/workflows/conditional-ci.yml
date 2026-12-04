@@ -1,0 +1,23 @@
+on: push
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+
+    - name: Checkout Repository
+    - uses: actions/checkout@v4
+    
+    - name: Build Jobs
+      run: echo "Building Job"
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/heads/feature/') && success()
+    steps:
+      - name: Checkout repository
+      - uses: actions/checkout@v4
+
+      - name: Run the tests
+        run: echo "Running tests"
