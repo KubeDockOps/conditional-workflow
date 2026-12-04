@@ -1,0 +1,22 @@
+name: Manual Deployment Workflow
+
+on:
+  workflow_dispatch:
+    inputs:
+      enviornment:
+        description: 'Target Deployment enviornment'
+        required: false
+        default: 'dev'
+        type: string
+      version:
+        description: 'Application version to deploy'
+        required: true
+        type: string
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print workflow inputs
+        run: |
+          echo "Deployment version: ${{ github.event.inputs.version }}"
+          echo "Target enviornment: ${{ github.event.inputs.enviornment }}"
