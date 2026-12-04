@@ -1,16 +1,16 @@
+
+name: Conditional CI Pipeline
+
 on: push
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-
-    - name: Checkout Repository
-       uses: actions/checkout@v4
-    
-    - name: Build Jobs
-      run: echo "Building Job"
-
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      - name: Build Jobs
+        run: echo "Building Job"
   test:
     needs: build
     runs-on: ubuntu-latest
